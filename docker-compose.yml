@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: ./task/api
+    ports:
+      - '3001:3001'
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/whatsapp-api
+      - CORS_ORIGIN=http://localhost:5173
+      - PORT=3001
+    depends_on:
+      - mongodb
+
+  web:
+    build: ./task/web
+    ports:
+      - '5173:5173'
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:
